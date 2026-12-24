@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kairos Realty homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+html{scroll-padding-top:24px}body{margin:0;background:#fff}
+a{color:#022276}a:hover{color:#936013}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #BB8A2F;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;box-sizing:border-box;min-height:58px;padding:7px 8px 7px 26px;border-radius:999px;font-weight:700;font-size:17px;line-height:1.2;text-decoration:none}
+.dot{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center}.dot svg,.spin svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}.btn:hover .dot svg,.press:hover .spin svg{transform:translateX(4px)}
+.hero{--u:min(1vw,16px);--l:max(24px,calc(50% - 44.5*var(--u)));padding-top:100px}.hbox{min-height:calc(61*var(--u))}
+.coin{left:calc(50% - 2.5*var(--u));top:0;width:calc(54*var(--u));height:calc(54*var(--u))}
+.key{top:calc(9*var(--u));width:calc(50% + 24*var(--u));height:calc(21*var(--u));padding-left:var(--l);animation:insert 1.2s cubic-bezier(.2,.8,.2,1)}
+.head{font-size:calc(7.7*var(--u))}.below{padding:calc(32.5*var(--u)) 0 calc(13.5*var(--u)) var(--l);max-width:calc(var(--l) + 520px)}
+.develop{animation:develop 1.8s .5s ease-out backwards}.navlinks{display:flex}.menubtn,.phone{display:none}
+.sweep{display:block;width:100%;height:clamp(84px,11vw,190px);margin-bottom:-3px}.herosweep{position:absolute;left:0;bottom:1px;z-index:3}
+.estate img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}.estate:hover img{transform:scale(1.05)}
+.fill{clip-path:circle(0 at calc(100% - 55px) calc(100% - 53px));transition:clip-path .7s cubic-bezier(.2,.8,.2,1)}.estate:hover .fill,.estate:focus-visible .fill{clip-path:circle(150% at calc(100% - 55px) calc(100% - 53px))}.estate:hover{color:#022276}
+.navlinks a{border-radius:999px;transition:background-color .2s}.navlinks a:hover{background:#F3F5FB}.foot a:hover{color:#E5BB63!important}.press:hover{color:#fff}
+.visit{flex:1 1 340px;min-width:0}.vh{margin-bottom:36px}
+@keyframes insert{from{transform:translateX(-55%)}}@keyframes develop{from{opacity:0}}
+@media(max-width:1100px){.stepgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.mail{font-size:15px}.szb{display:grid!important;grid-template-columns:repeat(3,1fr)}.szb button{padding:0!important;font-size:16px!important}.sz1{padding:48px 28px!important}.below{max-width:calc(var(--l) + 37*var(--u))}.below p{font-size:18px!important}}
+@media(max-width:900px){.navlinks,.bookbtn{display:none!important}.menubtn{display:flex!important}.phone{display:flex}.fill{display:none}.visit,.vform{flex-basis:100%!important}}
+@media(max-width:640px){.stepgrid{grid-template-columns:1fr!important}#sizes{scroll-margin-top:44px}.bar0{padding:10px 12px 0!important;margin-bottom:-10px!important}.mail{font-size:15px}.faqa{padding-right:26px!important}.logo{width:136px!important}.hero{padding-top:82px}
+.coin{left:-8vw;width:104vw;height:104vw}.key{top:55vw;width:92%;height:29vw;padding-left:24px}.head{font-size:9vw}.below{padding:calc(104vw + 26px) 20px 116px;max-width:none}
+.below p{margin-bottom:22px!important}.pair{display:grid!important;gap:10px!important}
+.sec{padding-top:56px!important;padding-bottom:56px!important}.wrap{padding-left:20px!important;padding-right:20px!important}
+.estate{min-height:480px!important;padding:10px!important;border-radius:30px!important}.szwrap{padding:0 10px!important}.sz1{padding:36px 24px 24px!important}.sz2{margin:0 10px 10px!important;padding:24px 20px!important}.szb{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px!important;margin-bottom:22px!important}.szb button{padding:0!important;font-size:16px!important}.sz1 p{margin-bottom:22px!important;font-size:17px!important;min-height:0!important}.sz1 p:last-child{margin:0!important}
+.stats{gap:8px!important}.stats>div{padding:16px 12px!important;border-radius:22px!important;font-size:15px}.num{font-size:44px!important}
+.keyart{position:sticky;top:0;z-index:2;box-sizing:border-box;padding:86px 0 16px;margin:-56px 0 8px!important;background:#022276}.buyh{margin-bottom:0!important;position:relative;z-index:3}
+.ask{gap:56px!important}.visit{display:contents}.vh{order:0;margin:0!important;flex-basis:100%!important}.vform{order:1;padding:24px 20px!important;border-radius:30px!important}.vinfo{order:2;flex:1 0 100%}.book{gap:28px!important}
+.fnav{display:grid!important;grid-template-columns:1fr 1fr;width:100%;gap:32px 24px!important}.fnav nav:nth-child(2){grid-row:span 2}.flogo{width:200px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 17px; line-height: 1.6; color: #2B3350; background: #FFFFFF; overflow-x: clip">
+<svg aria-hidden="true" width="0" height="0" style="position: absolute"><defs><linearGradient id="rib" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#936013"></stop><stop offset=".45" stop-color="#E5BB63"></stop><stop offset="1" stop-color="#BB8A2F"></stop></linearGradient><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5BB63"></stop><stop offset=".55" stop-color="#BB8A2F"></stop><stop offset="1" stop-color="#936013"></stop></linearGradient></defs><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></symbol><symbol id="i-plot" viewBox="0 0 24 24"><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"></path><path d="M9 15l6-6"></path></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 3.5H19a1.5 1.5 0 0 1 1.5 1.500v6.400a2 2 0 0 1-.6 1.400l-6.900 6.900a2 2 0 0 1-2.800 0l-5.900-5.900a2 2 0 0 1 0-2.800l6.900-6.900a2 2 0 0 1 1.400-.6z"></path><circle cx="16" cy="8" r="1.300"></circle></symbol><symbol id="i-go" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></symbol><symbol id="i-goal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"></circle><circle cx="12" cy="12" r="4.500"></circle><circle cx="12" cy="12" r=".8"></circle></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M9 5L4 7v12.500l5-2 6 2 5-2V5l-5 2z"></path><path d="M9 5v12.500M15 7v12.500"></path></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M13.500 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.500z"></path><path d="M13.500 3v5.500H19M9 14.500l2.200 2.200 4-4.200"></path></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.500" r="4.500"></circle><path d="M11.300 12.300L20 3.600M16.500 7l2.800 2.800M13.800 9.800l1.900 1.900"></path></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v7.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 18.500z"></path><path d="M9.500 20v-5.500h5V20"></path></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.500" width="16" height="14.500" rx="3"></rect><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"></path></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.200A8 8 0 1 1 20 11.500z"></path><path d="M9 10.500h6M9 13.500h4"></path></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.500" y="5.500" width="17" height="13" rx="3"></rect><path d="M4.500 8l7.500 5.500L19.500 8"></path></symbol><symbol id="i-office" viewBox="0 0 24 24"><path d="M5 20V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14M15 10h2.500a1.500 1.500 0 0 1 1.500 1.500V20M3.500 20h17M8.500 8h3M8.500 12h3M8.500 16h3"></path></symbol><symbol id="i-ig" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"></rect><circle cx="12" cy="12" r="3.700"></circle><path d="M16.700 7.300h.01"></path></symbol><symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 21v-8h2.700l.5-3.200H14V8c0-1 .5-1.700 1.800-1.700h1.500V3.500S16 3.200 14.800 3.200C12.300 3.200 10.800 4.700 10.800 7.300v2.500H8V13h2.800v8z"></path></symbol></svg>
+<header class="bar0" style="position: sticky; top: 0; z-index: 20; height: 0; margin-bottom: -14px; padding: 14px 24px 0">
+<div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; border-radius: 34px; background: #FFFFFF; box-shadow: 0 12px 36px rgba(2,34,118,.16)">
+<div style="padding: 8px 8px 8px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px">
+<a href="#top" style="display: flex"><img class="logo" src="/images/logo.png" alt="Kairos Realty Development Limited" style="width: 156px; height: auto; display: block"></a>
+<nav aria-label="Main" class="navlinks" style="gap: 4px; font-weight: 600">
+<a href="#estates" style="color: #022276; text-decoration: none; padding: 11px 18px">Estates</a><a href="#sizes" style="color: #022276; text-decoration: none; padding: 11px 18px">Plot sizes</a><a href="#about" style="color: #022276; text-decoration: none; padding: 11px 18px">About</a><a href="#buying" style="color: #022276; text-decoration: none; padding: 11px 18px">How to buy</a><a href="#questions" style="color: #022276; text-decoration: none; padding: 11px 18px">Questions</a>
+</nav>
+<a href="#inspection" class="bookbtn btn" style="background: #022276; color: #FFFFFF; min-height: 52px; font-size: 16px">Book an inspection<span class="dot" style="width: 38px; height: 38px; background: #E5BB63; color: #022276"><svg aria-hidden="true" width="19" height="19" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-go"></use></svg></span></a>
+<button type="button" class="menubtn" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" style="align-items: center; min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; background: #022276; color: #FFFFFF; font: inherit; font-weight: 600">{{ menuLabel }}</button>
+</div>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Mobile" style="display: grid; gap: 6px; padding: 8px 12px 14px; font-family: 'Familjen Grotesk', sans-serif; font-size: 24px; line-height: 1.3; font-weight: 600">
+<a href="#estates" onClick="{{ toggleMenu }}" style="display: flex; align-items: center; gap: 16px; padding: 8px 10px; border-radius: 999px; background: #F3F5FB; color: #022276; text-decoration: none"><span style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #FBF1DC; color: #936013; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-home"></use></svg></span>Estates</a><a href="#sizes" onClick="{{ toggleMenu }}" style="display: flex; align-items: center; gap: 16px; padding: 8px 10px; border-radius: 999px; background: #F3F5FB; color: #022276; text-decoration: none"><span style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #FBF1DC; color: #936013; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-plot"></use></svg></span>Plot sizes</a><a href="#about" onClick="{{ toggleMenu }}" style="display: flex; align-items: center; gap: 16px; padding: 8px 10px; border-radius: 999px; background: #F3F5FB; color: #022276; text-decoration: none"><span style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #FBF1DC; color: #936013; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-pin"></use></svg></span>About</a><a href="#buying" onClick="{{ toggleMenu }}" style="display: flex; align-items: center; gap: 16px; padding: 8px 10px; border-radius: 999px; background: #F3F5FB; color: #022276; text-decoration: none"><span style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #FBF1DC; color: #936013; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-key"></use></svg></span>How to buy</a><a href="#questions" onClick="{{ toggleMenu }}" style="display: flex; align-items: center; gap: 16px; padding: 8px 10px; border-radius: 999px; background: #F3F5FB; color: #022276; text-decoration: none"><span style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #FBF1DC; color: #936013; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-chat"></use></svg></span>Questions</a>
+<a href="#inspection" onClick="{{ toggleMenu }}" class="btn" style="margin-top: 6px; background: #E5BB63; color: #022276; font-family: 'Hanken Grotesk', sans-serif">Book an inspection<span class="dot" style="background: #022276; color: #FFFFFF"><svg aria-hidden="true" width="20" height="20" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-go"></use></svg></span></a>
+</nav>
+</sc-if>
+</div>
+</header>
+
+<main id="top">
+<section class="hero" style="position: relative; overflow: hidden; background: #022276; color: #FFFFFF">
+<div class="hbox" style="position: relative">
+<div class="coin" style="position: absolute; border-radius: 50%; overflow: hidden; background: linear-gradient(#E5BB63, #BB8A2F 55%, #936013)">
+<img id="k-hero" class="develop" src="/images/hero.jpg" alt="A Kairos team member in a high-visibility vest pointing across cleared land" style="width: 100%; height: 106%; object-fit: cover; display: block">
+</div>
+<div class="key" style="position: absolute; left: 0; box-sizing: border-box; display: flex; align-items: center">
+<svg aria-hidden="true" viewBox="0 0 920 290" style="position: absolute; right: 0; top: 0; height: 100%; width: auto; aspect-ratio: 920 / 290"><path d="M0 0L780.0 0.0Q826 0 850.2 39.1L902.1 123.1Q920 152 910.1 184.5L886.7 261.3Q878 290 848.0 290.0L804.0 290.0Q790 290 790.0 276.0L790.0 264.0Q790 250 776.0 250.0L758.0 250.0Q744 250 744.0 264.0L744.0 276.0Q744 290 730.0 290.0L708.0 290.0Q694 290 694.0 276.0L694.0 264.0Q694 250 680.0 250.0L662.0 250.0Q648 250 648.0 264.0L648.0 276.0Q648 290 634.0 290.0L0 290Z" fill="#022276"></path></svg>
+<h1 class="head" style="position: relative; margin: 0; font-family: 'Familjen Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em; line-height: 1; letter-spacing: -0.035em; white-space: nowrap">The right moment<br>to own the earth</h1>
+</div>
+<div class="below" style="position: relative; z-index: 4; box-sizing: border-box">
+<p style="margin: 0 0 28px; font-size: 20px; line-height: 1.55">Plots from 150 to 450 sqm in Ilorin, with title checks completed before allocation and flexible payment plans on most estates.</p>
+<div class="pair" style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#inspection" class="btn" style="background: #E5BB63; color: #022276">Book an inspection<span class="dot" style="background: #022276; color: #FFFFFF"><svg aria-hidden="true" width="20" height="20" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-go"></use></svg></span></a>
+<a href="#estates" class="btn" style="padding: 7px 28px; justify-content: center; border: 1.5px solid #FFFFFF; color: #FFFFFF">See the estates</a>
+</div>
+</div>
+</div>
+<svg class="sweep herosweep" aria-hidden="true" viewBox="0 -26 1440 156" preserveAspectRatio="none" style="background: transparent;"><path class="hair" d="M0 74C400 -36 900 -34 1440 60" fill="none" stroke="url(#rib)" stroke-width="1.5" vector-effect="non-scaling-stroke"></path><path class="rib" d="M0 90C380 -18 900 -12 1440 73V104L0 116Z" fill="url(#rib)"></path><path d="M0 100C360 8 900 16 1440 76V134H0Z" fill="#FFFFFF"></path></svg>
+</section>
+
+<section id="estates" class="sec wrap" style="max-width: 1280px; margin: 0 auto; padding: 80px 24px 104px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 64px; margin-bottom: 44px">
+<h2 style="flex: 1 1 480px; margin: 0; font-family: 'Familjen Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em; font-size: clamp(36px, 4.4vw, 62px); line-height: 1.05; color: #022276">Two estates are selling now</h2>
+<p style="margin: 0; flex: 0 1 420px">Walk the land before you decide. Our team will take you to either site and answer your questions there.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<a href="#inspection" class="estate" style="flex: 1 1 340px; min-width: 0; position: relative; display: flex; align-items: flex-end; box-sizing: border-box; min-height: clamp(460px, 42vw, 600px); padding: 14px; border-radius: 36px; overflow: hidden; text-decoration: none; color: #022276">
+<img src="/images/primecity.jpg" alt="Two members of the Kairos team looking out over an estate" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0">
+<span style="position: absolute; top: 20px; left: 20px; padding: 9px 18px; border-radius: 999px; background: #FFFFFF; font-weight: 600; font-size: 15px; line-height: 1.3">Selling now</span>
+<span style="position: relative; overflow: hidden; width: 100%; box-sizing: border-box; padding: 24px 26px; border-radius: 26px; background: #FFFFFF; display: block">
+<span class="fill" style="position: absolute; inset: 0; background: #E5BB63"></span>
+<strong style="position: relative; display: block; font-family: 'Familjen Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em; font-size: 32px; line-height: 1.1; margin-bottom: 12px">PrimeCity Ilorin</strong>
+<span style="position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+<span style="display: grid; gap: 7px; min-width: 0">
+<span style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="22" height="22" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-pin"></use></svg>Oke-Ose, Ilorin</span>
+<span style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="22" height="22" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-plot"></use></svg>150 to 450 sqm</span>
+<span style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="22" height="22" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-tag"></use></svg>[PRICE FROM]</span>
+</span>
+<span style="flex: none; width: 58px; height: 58px; border-radius: 50%; background: #022276; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-go"></use></svg></span>
+</span></span></a>
+<a href="#inspection" class="estate" style="flex: 1 1 340px; min-width: 0; position: relative; display: flex; align-items: flex-end; box-sizing: border-box; min-height: clamp(460px, 42vw, 600px); padding: 14px; border-radius: 36px; overflow: hidden; text-decoration: none; color: #022276">
+<img src="/images/abike.jpg" alt="A Kairos team member handing a document pack to a new plot owner on site" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0">
+<span style="position: absolute; top: 20px; left: 20px; padding: 9px 18px; border-radius: 999px; background: #FFFFFF; font-weight: 600; font-size: 15px; line-height: 1.3">Selling now</span>
+<span style="position: relative; overflow: hidden; width: 100%; box-sizing: border-box; padding: 24px 26px; border-radius: 26px; background: #FFFFFF; display: block">
+<span class="fill" style="position: absolute; inset: 0; background: #E5BB63"></span>
+<strong style="position: relative; display: block; font-family: 'Familjen Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em; font-size: 32px; line-height: 1.1; margin-bottom: 12px">Àbíké Garden</strong>
+<span style="position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+<span style="display: grid; gap: 7px; min-width: 0">
+<span style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="22" height="22" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-pin"></use></svg>Laduba-Afon</span>
+<span style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="22" height="22" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-plot"></use></svg>300 to 450 sqm</span>
+<span style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="22" height="22" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-tag"></use></svg>[PRICE FROM]</span>
+</span>
+<span style="flex: none; width: 58px; height: 58px; border-radius: 50%; background: #022276; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-go"></use></svg></span>
+</span></span></a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px 24px; margin-top: 24px"><div style="flex: 1 1 280px; display: flex; align-items: center; gap: 16px; padding: 18px 24px 18px 18px; border-radius: 999px; background: #F3F5FB; color: #022276"><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #FBF1DC; color: #936013; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-key"></use></svg></span><span style="line-height: 1.35"><strong style="font-size: 19px">The Kairos Estate</strong><br>Sold out</span></div><div style="flex: 1 1 280px; display: flex; align-items: center; gap: 16px; padding: 18px 24px 18px 18px; border-radius: 999px; background: #F3F5FB; color: #022276"><span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #FBF1DC; color: #936013; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-key"></use></svg></span><span style="line-height: 1.35"><strong style="font-size: 19px">Kairos Estate II</strong><br>Sold out</span></div></div>
+</section>
+
+<section id="sizes" class="szwrap" style="padding: 0 24px">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; border-radius: 44px; overflow: hidden; background: #E5BB63; color: #022276">
+<div class="sz1" style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; padding: 64px 40px 64px 56px; align-self: center">
+<h2 style="margin: 0 0 16px; font-family: 'Familjen Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em; font-size: clamp(36px, 4.4vw, 62px); line-height: 1.05; color: #022276">How big is your plot, really?</h2>
+<p style="margin: 0 0 30px; max-width: 420px; color: #022276">Pick a size to see it drawn to scale beside a parked car.</p>
+<div role="group" aria-label="Plot size" class="szb" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px">
+<sc-for list="{{ sizes }}" as="s" hint-placeholder-count="3">
+<button type="button" onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" style="min-height: 54px; padding: 0 24px; border-radius: 999px; border: 2px solid #022276; background: {{ s.bg }}; color: {{ s.fg }}; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer">{{ s.label }}</button>
+</sc-for>
+</div>
+<p aria-live="polite" style="margin: 0; max-width: 420px; min-height: 84px; font-size: 19px; line-height: 1.45; font-weight: 600">{{ sizeNote }}</p>
+</div>
+<div class="sz2" style="flex: 1.3 1 340px; min-width: 0; box-sizing: border-box; margin: 14px; border-radius: 32px; background: #022276; padding: 56px clamp(24px, 5vw, 72px); display: flex; flex-direction: column; justify-content: center; gap: 20px">
+<div role="img" aria-label="{{ sizeAlt }}" style="position: relative; width: 100%; aspect-ratio: 30 / 15.5">
+<div style="position: absolute; left: 0; bottom: 0; width: 100%; height: 96.8%; box-sizing: border-box; border: 1.5px dashed #8FA0D6; border-radius: 20px"></div>
+<div style="position: absolute; left: 0; bottom: 0; width: {{ plotW }}; height: {{ plotH }}; border-radius: 20px; background: #E5BB63; transition: width .6s cubic-bezier(.2,.8,.2,1), height .6s cubic-bezier(.2,.8,.2,1); display: flex; align-items: flex-start; justify-content: flex-end">
+<span style="padding: 14px 18px; color: #022276; font-family: 'Familjen Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em; font-size: clamp(20px, 2.6vw, 38px); line-height: 1">{{ sizeLabel }}</span>
+</div>
+<svg aria-hidden="true" viewBox="0 0 90 36" style="position: absolute; left: 4%; bottom: 8%; width: 15%; height: auto"><rect x="0" y="0" width="90" height="36" rx="12" fill="#022276"></rect><path d="M24 5h9v26h-9q-5-13 0-26zM64 6h7q5 12 0 24h-7z" fill="#E5BB63"></path><rect x="36" y="5" width="25" height="26" rx="5" fill="#FFFFFF"></rect></svg>
+</div>
+<p style="margin: 0; color: #FFFFFF; font-size: 15px">Example shape: {{ dims }}. Actual plot shapes vary, so check the survey plan.</p>
+</div>
+</div>
+</section>
+
+<section id="about" class="sec wrap" style="max-width: 1280px; margin: 0 auto; padding: 112px 24px 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 88px">
+<div id="k-story" style="flex: 1 1 320px; min-width: 0; max-width: 560px; position: relative; aspect-ratio: 1">
+<div style="position: absolute; inset: 4.5%; border-radius: 50%; overflow: hidden"><img src="/images/story.jpg" alt="A Kairos team member in a branded hard hat and vest on site" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<svg aria-hidden="true" viewBox="0 0 200 200" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg)"><circle cx="100" cy="100" r="97" fill="none" stroke="#E3E7F2" stroke-width="3"></circle><circle id="k-ring" cx="100" cy="100" r="97" fill="none" stroke="#BB8A2F" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"></circle></svg>
+</div>
+<div style="flex: 1 1 340px; min-width: 0">
+<h2 style="margin: 0 0 22px; font-family: 'Familjen Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em; font-size: clamp(36px, 4.4vw, 62px); line-height: 1.05; color: #022276">Kairos means the moment to act</h2>
+<p style="margin: 0 0 16px; font-size: 19px; max-width: 560px">In ancient Greek, kairos is the decisive moment, when an opportunity opens and the wise step through. We built a real estate company around it.</p>
+<p style="margin: 0 0 32px; font-size: 19px; max-width: 560px">We started in Ilorin to make land ownership secure, transparent and within reach of everyday people.</p>
+<div id="k-stats" class="stats" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+<div style="padding: 22px; border-radius: 26px; background: #F3F5FB; color: #022276; display: grid; gap: 10px; align-content: start"><span style="flex: none; width: 46px; height: 46px; border-radius: 50%; background: #FBF1DC; color: #936013; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-home"></use></svg></span><div class="num" style="font-family: 'Familjen Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em; font-size: 54px; line-height: 1">{{ n4 }}</div><div style="line-height: 1.35">estates launched</div></div><div style="padding: 22px; border-radius: 26px; background: #F3F5FB; color: #022276; display: grid; gap: 10px; align-content: start"><span style="flex: none; width: 46px; height: 46px; border-radius: 50%; background: #FBF1DC; color: #936013; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-key"></use></svg></span><div class="num" style="font-family: 'Familjen Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em; font-size: 54px; line-height: 1">{{ n2 }}</div><div style="line-height: 1.35">fully sold out</div></div><div style="padding: 22px; border-radius: 26px; background: #F3F5FB; color: #022276; display: grid; gap: 10px; align-content: start"><span style="flex: none; width: 46px; height: 46px; border-radius: 50%; background: #FBF1DC; color: #936013; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-cal"></use></svg></span><div class="num" style="font-family: 'Familjen Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em; font-size: 54px; line-height: 1">{{ n2 }}+</div><div style="line-height: 1.35">years in business</div></div>
+</div>
+</div>
+</section>
+
+<svg class="sweep" aria-hidden="true" viewBox="0 -26 1440 156" preserveAspectRatio="none" style="background: #FFFFFF; transform: scaleX(-1);"><path class="hair" d="M0 74C400 -36 900 -34 1440 60" fill="none" stroke="url(#rib)" stroke-width="1.5" vector-effect="non-scaling-stroke"></path><path class="rib" d="M0 90C380 -18 900 -12 1440 73V104L0 116Z" fill="url(#rib)"></path><path d="M0 100C360 8 900 16 1440 76V134H0Z" fill="#022276"></path></svg>
+<section id="buying" class="sec" style="background: #022276; color: #FFFFFF; padding: 72px 0 80px; overflow: clip">
+<div class="wrap" style="max-width: 1280px; margin: 0 auto; padding: 0 24px">
+<h2 class="buyh" style="margin: 0 0 52px; font-family: 'Familjen Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em; font-size: clamp(36px, 4.4vw, 62px); line-height: 1.05; color: #FFFFFF">Four steps cut your key</h2>
+<svg class="keyart" role="img" aria-label="{{ keyAlt }}" viewBox="0 0 1232 250" style="display: block; width: 100%; height: auto; margin-bottom: 36px">
+<sc-for list="{{ steps }}" as="t" hint-placeholder-count="4">
+<rect x="{{ t.x }}" y="120" width="120" height="{{ t.h }}" rx="18" fill="{{ t.fill }}" style="transition: height .5s cubic-bezier(.2,.8,.2,1), fill .3s"></rect>
+</sc-for>
+<path d="M222 82L1154.0 82.0Q1180 82 1200.6 97.9L1214.6 108.6Q1232 122 1218.9 139.7L1214.7 145.5Q1204 160 1186.0 160.0L222 160Z" fill="#FFFFFF"></path>
+<path fill-rule="evenodd" fill="url(#kg)" d="M125 0a125 125 0 1 0 0 250a125 125 0 1 0 0-250zM85 80a45 45 0 1 1 0 90a45 45 0 1 1 0-90z"></path>
+<rect x="262" y="108" width="880" height="6" rx="3" fill="#BB8A2F"></rect>
+</svg>
+<div class="stepgrid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{ steps }}" as="t" hint-placeholder-count="4">
+<button type="button" class="stepbtn" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="text-align: left; border: 1.5px solid {{ t.line }}; border-radius: 30px; background: {{ t.bg }}; color: {{ t.fg }}; padding: 24px; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 12px; justify-content: flex-start; transition: background-color .35s, color .35s">
+<span style="width: 54px; height: 54px; border-radius: 50%; background: {{ t.ibg }}; color: {{ t.ifg }}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="{{ t.icon }}"></use></svg></span>
+<span style="font-family: 'Familjen Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em; font-size: 25px; line-height: 1.2; letter-spacing: -0.02em">{{ t.n }}. {{ t.title }}</span>
+<span style="line-height: 1.55">{{ t.text }}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</section>
+<svg class="sweep" aria-hidden="true" viewBox="0 -26 1440 156" preserveAspectRatio="none" style="background: #022276;"><path class="hair" d="M0 74C400 -36 900 -34 1440 60" fill="none" stroke="url(#rib)" stroke-width="1.5" vector-effect="non-scaling-stroke"></path><path class="rib" d="M0 90C380 -18 900 -12 1440 73V104L0 116Z" fill="url(#rib)"></path><path d="M0 100C360 8 900 16 1440 76V134H0Z" fill="#FFFFFF"></path></svg>
+
+<section id="questions" class="sec wrap ask" style="max-width: 1280px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 72px 72px">
+<div style="flex: 1.2 1 340px; min-width: 0">
+<h2 style="margin: 0 0 32px; font-family: 'Familjen Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em; font-size: clamp(36px, 4.4vw, 50px); line-height: 1.05; color: #022276">Questions buyers ask first</h2>
+<div style="display: grid; gap: 12px">
+<sc-for list="{{ faqs }}" as="q" hint-placeholder-count="3">
+<div style="border-radius: 28px; background: #F3F5FB">
+<h3 style="margin: 0"><button type="button" onClick="{{ q.toggle }}" aria-expanded="{{ q.open }}" style="width: 100%; min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border: 0; border-radius: 28px; background: transparent; padding: 14px 16px 14px 26px; text-align: left; font-family: 'Familjen Grotesk', sans-serif; font-weight: 600; font-size: 22px; line-height: 1.25; color: #022276; cursor: pointer">{{ q.q }}
+<span style="flex: none; width: 46px; height: 46px; border-radius: 50%; background: {{ q.bg }}; color: {{ q.fg }}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="{{ q.icon }}" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"></path></svg></span></button></h3>
+<sc-if value="{{ q.open }}" hint-placeholder-val="{{ true }}"><p class="faqa" style="margin: 0; padding: 0 72px 26px 26px; font-size: 18px">{{ q.a }}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1 1 320px; min-width: 0">
+<h2 style="margin: 0 0 32px; font-family: 'Familjen Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em; font-size: clamp(36px, 4.4vw, 50px); line-height: 1.05; color: #022276">In the press</h2>
+<div style="display: grid; gap: 12px">
+<a href="https://leadership.ng" class="press" style="display: block; padding: 24px 24px 28px 28px; border-radius: 28px; background: #022276; color: #FFFFFF; text-decoration: none"><span style="display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 10px; color: #E5BB63; font-weight: 600">Leadership<span class="spin" style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #E5BB63; color: #022276; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-go"></use></svg></span></span><span style="display: block; font-family: 'Familjen Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.25; letter-spacing: -0.015em">Estate Firm Launches Operations, Promises Affordable Housing For Nigerians</span></a>
+<a href="https://blueprint.ng" class="press" style="display: block; padding: 24px 24px 28px 28px; border-radius: 28px; background: #022276; color: #FFFFFF; text-decoration: none"><span style="display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 10px; color: #E5BB63; font-weight: 600">Blueprint<span class="spin" style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #E5BB63; color: #022276; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-go"></use></svg></span></span><span style="display: block; font-family: 'Familjen Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.25; letter-spacing: -0.015em">Real Estate industry can resolve housing deficit</span></a>
+</div>
+</div>
+</section>
+
+<svg class="sweep" aria-hidden="true" viewBox="0 -26 1440 156" preserveAspectRatio="none" style="background: #FFFFFF; transform: scaleX(-1);"><path class="hair" d="M0 74C400 -36 900 -34 1440 60" fill="none" stroke="#022276" stroke-width="1.5" vector-effect="non-scaling-stroke"></path><path class="rib" d="M0 90C380 -18 900 -12 1440 73V104L0 116Z" fill="#022276"></path><path d="M0 100C360 8 900 16 1440 76V134H0Z" fill="#E5BB63"></path></svg>
+<section id="inspection" style="background: #E5BB63; color: #022276">
+<div class="sec wrap book" style="max-width: 1280px; margin: 0 auto; padding: 64px 24px 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 80px">
+<div class="visit">
+<div class="vh">
+<h2 style="margin: 0 0 18px; font-family: 'Familjen Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em; font-size: clamp(42px, 5.4vw, 76px); line-height: 1; letter-spacing: -0.035em">Come and stand on it</h2>
+<p style="margin: 0; font-size: 19px; max-width: 440px">Choose an estate and a day. We will call to confirm your visit.</p>
+</div>
+<div id="k-contact" class="vinfo" style="display: grid; gap: 18px">
+<div style="display: flex; align-items: center; gap: 16px"><span style="flex: none; width: 54px; height: 54px; border-radius: 50%; background: #022276; color: #E5BB63; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="25" height="25" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-chat"></use></svg></span><div style="min-width: 0; line-height: 1.45"><strong>Call or WhatsApp</strong><br>[PHONE NUMBER]</div></div>
+<div style="display: flex; align-items: center; gap: 16px"><span style="flex: none; width: 54px; height: 54px; border-radius: 50%; background: #022276; color: #E5BB63; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="25" height="25" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-mail"></use></svg></span><div style="min-width: 0; line-height: 1.45"><strong>Email</strong><br><a href="mailto:Kairosrealtydevelopment@gmail.com" class="mail" style="color: #022276; overflow-wrap: anywhere">Kairosrealtydevelopment@gmail.com</a></div></div>
+<div style="display: flex; align-items: center; gap: 16px"><span style="flex: none; width: 54px; height: 54px; border-radius: 50%; background: #022276; color: #E5BB63; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="25" height="25" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-office"></use></svg></span><div style="min-width: 0; line-height: 1.45"><strong>Office</strong><br>[OFFICE ADDRESS], Ilorin</div></div>
+</div>
+</div>
+<div class="vform" style="flex: 1.15 1 300px; min-width: 0; box-sizing: border-box; padding: 40px; border-radius: 40px; background: #FFFFFF">
+<sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ submit }}" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px">
+<label style="display: grid; gap: 8px; font-weight: 600; color: #022276">Full name<input id="f-name" required autocomplete="name" style="box-sizing: border-box; width: 100%; height: 58px; padding: 0 18px; border: 1.5px solid #7C89B5; border-radius: 18px; background: #FFFFFF; color: #022276; font: inherit; font-weight: 400"></label>
+<label style="display: grid; gap: 8px; font-weight: 600; color: #022276">Phone number<input id="f-phone" type="tel" required autocomplete="tel" style="box-sizing: border-box; width: 100%; height: 58px; padding: 0 18px; border: 1.5px solid #7C89B5; border-radius: 18px; background: #FFFFFF; color: #022276; font: inherit; font-weight: 400"></label>
+<label style="display: grid; gap: 8px; font-weight: 600; color: #022276">Estate<select id="f-estate" style="box-sizing: border-box; width: 100%; height: 58px; padding: 0 18px; border: 1.5px solid #7C89B5; border-radius: 18px; background: #FFFFFF; color: #022276; font: inherit; font-weight: 400"><option>PrimeCity Ilorin</option><option>Àbíké Garden</option><option>Show me both</option></select></label>
+<label style="display: grid; gap: 8px; font-weight: 600; color: #022276">Preferred day<input id="f-day" type="date" required style="box-sizing: border-box; width: 100%; height: 58px; padding: 0 18px; border: 1.5px solid #7C89B5; border-radius: 18px; background: #FFFFFF; color: #022276; font: inherit; font-weight: 400"></label>
+<button type="submit" class="btn" style="grid-column: 1 / -1; min-height: 62px; border: 0; background: #022276; color: #FFFFFF; font-family: inherit; font-size: 18px; cursor: pointer">Book an inspection<span class="dot" style="width: 46px; height: 46px; background: #E5BB63; color: #022276"><svg aria-hidden="true" width="22" height="22" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-go"></use></svg></span></button>
+</form>
+</sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: grid; gap: 14px; justify-items: start; color: #2B3350">
+<span style="flex: none; width: 72px; height: 72px; border-radius: 50%; background: #FBF1DC; color: #936013; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="33" height="33" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-key"></use></svg></span>
+<h3 style="margin: 6px 0 0; font-family: 'Familjen Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em; font-size: 36px; line-height: 1.1; color: #022276">Inspection requested</h3>
+<p style="margin: 0 0 10px">We will call you to confirm the time and meeting point.</p>
+<button type="button" class="btn" onClick="{{ reset }}" style="padding: 7px 28px; border: 0; background: #022276; color: #FFFFFF; font-family: inherit; cursor: pointer">Book another visit</button>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+</main>
+
+<svg class="sweep" aria-hidden="true" viewBox="0 -26 1440 156" preserveAspectRatio="none" style="background: #E5BB63;"><path class="hair" d="M0 74C400 -36 900 -34 1440 60" fill="none" stroke="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"></path><path class="rib" d="M0 90C380 -18 900 -12 1440 73V104L0 116Z" fill="#FFFFFF"></path><path d="M0 100C360 8 900 16 1440 76V134H0Z" fill="#022276"></path></svg>
+<footer class="foot" style="background: #022276; color: #FFFFFF">
+<div class="wrap" style="max-width: 1280px; margin: 0 auto; padding: 40px 24px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px 72px">
+<img src="/images/logo-white.png" alt="Kairos Realty Development Limited" class="flogo" style="width: min(100%, 320px); height: auto; align-self: flex-start">
+<div class="fnav" style="display: flex; flex-wrap: wrap; gap: 40px 72px">
+<nav aria-label="Estates" style="display: grid; gap: 4px; align-content: start"><strong style="margin-bottom: 6px">Estates</strong><a href="#estates" style="color: #FFFFFF; text-decoration: none; padding: 6px 0">PrimeCity Ilorin</a><a href="#estates" style="color: #FFFFFF; text-decoration: none; padding: 6px 0">Àbíké Garden</a></nav>
+<nav aria-label="Company" style="display: grid; gap: 4px; align-content: start"><strong style="margin-bottom: 6px">Company</strong><a href="#about" style="color: #FFFFFF; text-decoration: none; padding: 6px 0">About</a><a href="#top" style="color: #FFFFFF; text-decoration: none; padding: 6px 0">Partnership</a><a href="#top" style="color: #FFFFFF; text-decoration: none; padding: 6px 0">Careers</a><a href="#top" style="color: #FFFFFF; text-decoration: none; padding: 6px 0">Blog</a></nav>
+<div><strong>Follow</strong><div style="display: flex; gap: 10px; margin-top: 12px"><a href="https://www.instagram.com/kairosng__/" aria-label="Kairos on Instagram" style="width: 50px; height: 50px; border-radius: 50%; border: 1.5px solid #5E74B8; box-sizing: border-box; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-ig"></use></svg></a><a href="https://www.facebook.com/profile.php?id=61560015765132" aria-label="Kairos on Facebook" style="width: 50px; height: 50px; border-radius: 50%; border: 1.5px solid #5E74B8; box-sizing: border-box; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-fb"></use></svg></a></div></div>
+</div>
+<p style="flex: 1 0 100%; margin: 0; font-size: 15px">© 2026 Kairos Realty Development Limited</p>
+</div>
+</footer>
+<sc-if value="{{ bar }}" hint-placeholder-val="{{ false }}">
+<div class="phone" style="position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 15; gap: 8px; white-space: nowrap; font-size: 15px; padding: 7px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 12px 36px rgba(2,34,118,.28)">
+<a href="#inspection" style="flex: 1.5; min-height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: #E5BB63; color: #022276; font-weight: 700; text-decoration: none">Book an inspection</a>
+<a href="#k-contact" style="flex: 1; min-height: 50px; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 999px; background: #022276; color: #FFFFFF; font-weight: 600; text-decoration: none"><svg aria-hidden="true" width="20" height="20" style="flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><use href="#i-chat"></use></svg>WhatsApp</a>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startAt":{"editor":null},"showMenu":{"editor":null},"showSent":{"editor":null},"$preview":{"width":1440,"height":6280}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { size: 300, step: 3, faq: 0, menu: !!props.showMenu, sent: !!props.showSent, count: 1, bar: false };
+  }
+  componentDidMount() {
+    this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.onScroll = () => {
+      if (this.raf) return;
+      this.raf = requestAnimationFrame(() => { this.raf = 0; this.paint(); });
+    };
+    window.addEventListener('scroll', this.onScroll, true);
+    window.addEventListener('resize', this.onScroll);
+    if (this.props.startAt) {
+      this.st = setTimeout(() => {
+        const el = document.getElementById(this.props.startAt), box = el && el.closest('[data-phone]');
+        if (box) box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top - (this.props.startAt === 'sizes' ? 68 : 24);
+      }, 400);
+    }
+    this.onScroll();
+    const stats = document.getElementById('k-stats');
+    if (stats && 'IntersectionObserver' in window) {
+      this.io = new IntersectionObserver((es) => {
+        if (es[0].isIntersecting) { this.io.disconnect(); this.countUp(); }
+      }, { threshold: 0.6 });
+      this.io.observe(stats);
+    }
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll, true);
+    window.removeEventListener('resize', this.onScroll);
+    if (this.io) this.io.disconnect();
+    cancelAnimationFrame(this.raf); cancelAnimationFrame(this.cr); clearTimeout(this.st);
+  }
+  paint() {
+    const still = this.mq.matches, vh = window.innerHeight;
+    this.phoneExtras(vh);
+    const hero = document.getElementById('k-hero');
+    const story = document.getElementById('k-story');
+    const ring = document.getElementById('k-ring');
+    document.querySelectorAll('.sweep').forEach((e) => {
+      const p = still || vh > 2500 ? 1 : Math.max(0, Math.min(1, (vh - e.getBoundingClientRect().top) / (vh * 0.6)));
+      e.querySelector('.rib').style.transform = 'translateY(' + (16 * (1 - p)) + 'px)';
+      e.querySelector('.hair').style.transform = 'translateY(' + (34 * (1 - p)) + 'px)';
+    });
+    if (hero) {
+      const top = hero.parentElement.getBoundingClientRect().top;
+      const p = still ? 0 : Math.max(0, Math.min(1, -top / 800));
+      hero.style.transform = 'translateY(' + (-5.5 * p) + '%)';
+    }
+    if (story && ring) {
+      const r = story.getBoundingClientRect();
+      const p = still || vh > 2500 ? 1 : Math.max(0, Math.min(1, (vh * 0.9 - r.top) / (vh * 0.75)));
+      ring.setAttribute('stroke-dashoffset', String(100 - 100 * p));
+    }
+  }
+  phoneExtras(vh) {
+    if (window.innerWidth > 900 || vh > 2500) { if (this.state.bar) this.setState({ bar: false }); return; }
+    const at = (id) => document.getElementById(id).getBoundingClientRect();
+    const bar = at('estates').top < vh * 0.6 && at('inspection').top > vh * 0.75;
+    if (bar !== this.state.bar) this.setState({ bar });
+    if (window.innerWidth > 640) return;
+    let step = 0;
+    document.querySelectorAll('.stepbtn').forEach((b, i) => { if (b.getBoundingClientRect().top < vh * 0.6) step = i; });
+    if (step !== this.lastStep) { this.lastStep = step; this.setState({ step }); }
+  }
+  countUp() {
+    if (this.mq.matches || window.innerHeight > 2500) return;
+    const t0 = performance.now();
+    const go = (t) => {
+      const p = Math.min(1, (t - t0) / 1100);
+      this.setState({ count: p });
+      if (p < 1) this.cr = requestAnimationFrame(go);
+    };
+    this.cr = requestAnimationFrame(go);
+  }
+  renderVals() {
+    const s = this.state;
+    const plots = {
+      150: { w: 15, h: 10, note: 'Available at PrimeCity Ilorin, our smallest plot size.' },
+      300: { w: 20, h: 15, note: 'Within the range at PrimeCity Ilorin, and the smallest size at Àbíké Garden.' },
+      450: { w: 30, h: 15, note: 'The largest plot size, available at both PrimeCity Ilorin and Àbíké Garden.' }
+    };
+    const P = plots[s.size];
+    const steps = [
+      ['Tell us your goal', 'Say whether you want to build, live or invest, and we match you to an estate.'],
+      ['Inspect the land', 'Visit the site with our team and see the exact location for yourself.'],
+      ['Check the documents', 'Go through the title documents. Verification is finished before allocation.'],
+      ['Receive your plot', 'Your plot is allocated to you once the documents are settled.']
+    ];
+    const faqs = [
+      ['Are the titles verified?', 'Yes. Every plot comes with documents you can verify, and title checks are completed before allocation.'],
+      ['Can I pay in instalments?', 'Yes, on most estates. An advisor will help you choose a payment plan that fits your goal.'],
+      ['Which estates still have plots?', 'PrimeCity Ilorin in Oke-Ose and Àbíké Garden in Laduba-Afon. The Kairos Estate and Kairos Estate II are sold out.']
+    ];
+    return {
+      bar: s.bar && !s.menu,
+      menuOpen: s.menu, menuLabel: s.menu ? 'Close' : 'Menu',
+      toggleMenu: () => this.setState({ menu: !s.menu }),
+      sizes: [150, 300, 450].map((v) => ({
+        label: v + ' sqm', on: v === s.size,
+        bg: v === s.size ? '#022276' : 'transparent', fg: v === s.size ? '#FFFFFF' : '#022276',
+        pick: () => this.setState({ size: v })
+      })),
+      sizeLabel: s.size + ' sqm', sizeNote: P.note, dims: P.w + ' by ' + P.h + ' metres',
+      sizeAlt: 'A ' + s.size + ' square metre plot drawn to scale beside a car',
+      plotW: (P.w / 30 * 100) + '%', plotH: (P.h / 15.5 * 100) + '%',
+      n4: Math.round(4 * s.count), n2: Math.round(2 * s.count),
+      keyAlt: 'A key with ' + (s.step + 1) + ' of 4 teeth cut',
+      steps: steps.map((t, i) => ({
+        n: i + 1, title: t[0], text: t[1], on: i === s.step, x: 330 + i * 205,
+        h: i <= s.step ? [94, 74, 108, 84][i] : 30, fill: i === s.step ? '#E5BB63' : '#FFFFFF',
+        icon: ['#i-goal', '#i-map', '#i-doc', '#i-key'][i], line: i === s.step ? '#E5BB63' : '#5E74B8',
+        bg: i === s.step ? '#E5BB63' : 'transparent', fg: i === s.step ? '#022276' : '#FFFFFF',
+        ibg: i === s.step ? '#022276' : '#1B3A92', ifg: '#E5BB63', pick: () => this.setState({ step: i })
+      })),
+      faqs: faqs.map((f, i) => ({
+        q: f[0], a: f[1], bg: s.faq === i ? '#022276' : '#FFFFFF', fg: s.faq === i ? '#FFFFFF' : '#936013', open: s.faq === i, icon: s.faq === i ? 'M4 12h16' : 'M4 12h16M12 4v16',
+        toggle: () => this.setState({ faq: s.faq === i ? -1 : i })
+      })),
+      sent: s.sent, notSent: !s.sent,
+      submit: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      reset: () => this.setState({ sent: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

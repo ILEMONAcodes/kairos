@@ -1,0 +1,407 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens. Defined once; every colour, radius and easing used in
+   the components comes from here.
+------------------------------------------------------------------- */
+@theme {
+  --breakpoint-*: initial;
+  /* max-sm = 640px and below, max-md = 900px and below, max-lg = 1100px and below */
+  --breakpoint-sm: 641px;
+  --breakpoint-md: 901px;
+  --breakpoint-lg: 1101px;
+
+  --color-navy: #022276;
+  --color-gold: #e5bb63;
+  --color-gold-mid: #bb8a2f;
+  --color-gold-deep: #936013;
+  --color-ink: #2b3350;
+  --color-pale: #f3f5fb;
+  --color-gold-pale: #fbf1dc;
+  --color-navy-raised: #1b3a92;
+  --color-navy-line: #5e74b8;
+  --color-field-line: #7c89b5;
+  --color-plot-line: #8fa0d6;
+  --color-ring-track: #e3e7f2;
+  /* Not in the design: form errors need a colour. 6.6:1 on white. */
+  --color-error: #b42318;
+
+  /* Content is 1280px wide; padded wrappers add 24px a side. */
+  --container-panel: 1280px;
+  --container-page: 1328px;
+
+  --radius-field: 18px;
+  --radius-card: 26px;
+  --radius-photo: 36px;
+  --radius-panel: 44px;
+
+  --shadow-bar: 0 12px 36px rgba(2, 34, 118, 0.16);
+  --shadow-actionbar: 0 12px 36px rgba(2, 34, 118, 0.28);
+
+  --ease-kairos: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-familjen), "Familjen Grotesk", sans-serif;
+  --font-sans: var(--font-hanken), "Hanken Grotesk", system-ui, sans-serif;
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-padding-top: 24px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: #fff;
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--color-ink);
+    /* The approved screenshots are rendered with grayscale smoothing. */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  a {
+    color: var(--color-navy);
+  }
+  a:hover {
+    color: var(--color-gold-deep);
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold-mid);
+    outline-offset: 3px;
+  }
+  /* The mid gold outline is 1.7:1 on light gold, so gold sections use navy. */
+  .on-gold :focus-visible {
+    outline-color: var(--color-navy);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Shared pieces taken from the design source
+------------------------------------------------------------------- */
+@layer components {
+  .ico {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-sizing: border-box;
+    min-height: 58px;
+    padding: 7px 8px 7px 26px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .dot {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dot svg,
+  .spin svg {
+    transition: transform 0.35s var(--ease-kairos);
+  }
+  .btn:hover .dot svg,
+  .press:hover .spin svg {
+    transform: translateX(4px);
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  /* ---------------- Header ---------------- */
+  .bar0 {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: 0;
+    margin-bottom: -14px;
+    padding: 14px 24px 0;
+  }
+  .navlinks a {
+    border-radius: 999px;
+    transition: background-color 0.2s;
+  }
+  .navlinks a:hover {
+    background: var(--color-pale);
+    color: var(--color-navy);
+  }
+
+  /* ---------------- Hero ---------------- */
+  .hero {
+    --u: min(1vw, 16px);
+    --l: max(24px, calc(50% - 44.5 * var(--u)));
+    padding-top: 100px;
+  }
+  .hbox {
+    min-height: calc(61 * var(--u));
+  }
+  .coin {
+    left: calc(50% - 2.5 * var(--u));
+    top: 0;
+    width: calc(54 * var(--u));
+    height: calc(54 * var(--u));
+    background: linear-gradient(#e5bb63, #bb8a2f 55%, #936013);
+  }
+  /* On phones the text block's top padding lies over the coin: let taps through to the slideshow. */
+  .below {
+    pointer-events: none;
+  }
+  .below > * {
+    pointer-events: auto;
+  }
+  .key {
+    top: calc(9 * var(--u));
+    width: calc(50% + 24 * var(--u));
+    height: calc(21 * var(--u));
+    padding-left: var(--l);
+    animation: insert 1.2s var(--ease-kairos);
+  }
+  .head {
+    font-size: calc(7.7 * var(--u));
+  }
+  .below {
+    padding: calc(32.5 * var(--u)) 0 calc(13.5 * var(--u)) var(--l);
+    max-width: calc(var(--l) + 520px);
+  }
+  .develop {
+    animation: develop 1.8s 0.5s ease-out backwards;
+  }
+
+  /* ---------------- Section curves ---------------- */
+  .sweep {
+    display: block;
+    width: 100%;
+    height: clamp(84px, 11vw, 190px);
+    margin-bottom: -3px;
+  }
+  .herosweep {
+    position: absolute;
+    left: 0;
+    bottom: 1px;
+    z-index: 3;
+  }
+
+  /* ---------------- Estate cards ---------------- */
+  .estate img {
+    transition: transform 0.9s var(--ease-kairos);
+  }
+  .estate:hover img,
+  .estate:focus-visible img {
+    transform: scale(1.05);
+  }
+  .estate:hover {
+    color: var(--color-navy);
+  }
+  .fill {
+    clip-path: circle(0 at calc(100% - 55px) calc(100% - 53px));
+    transition: clip-path 0.7s var(--ease-kairos);
+  }
+  .estate:hover .fill,
+  .estate:focus-visible .fill {
+    clip-path: circle(150% at calc(100% - 55px) calc(100% - 53px));
+  }
+
+  /* ---------------- Press and footer ---------------- */
+  .press:hover {
+    color: #fff;
+  }
+  /* Four identical runs of logos: moving by a quarter brings the second run to where
+     the first began, so the loop has no seam at any screen width up to 2,560px. */
+  .marquee-track {
+    animation: marquee 32s linear infinite;
+  }
+  .marquee-pause:checked ~ .marquee-track {
+    animation-play-state: paused;
+  }
+  /* Only for a real mouse: on touch screens :hover sticks after a tap. */
+  @media (hover: hover) {
+    .press-band:hover .marquee-track {
+      animation-play-state: paused;
+    }
+  }
+
+  /* ---------------- Booking ---------------- */
+  .visit {
+    flex: 1 1 340px;
+    min-width: 0;
+  }
+  .vh {
+    margin-bottom: 36px;
+  }
+  .field {
+    box-sizing: border-box;
+    width: 100%;
+    height: 58px;
+    padding: 0 18px;
+    border: 1.5px solid var(--color-field-line);
+    border-radius: var(--radius-field);
+    background: #fff;
+    color: var(--color-navy);
+    font: inherit;
+    font-weight: 400;
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-error);
+  }
+
+  /* ---------------- Phone action bar ---------------- */
+  .phonebar {
+    display: none;
+  }
+}
+
+@keyframes insert {
+  from {
+    transform: translateX(-55%);
+  }
+}
+/* Starts at 1%, not 0, which looks the same: browsers skip fully transparent paints when
+   timing the largest paint (LCP), so at 0 the hero photo would be timed at a later repaint. */
+@keyframes marquee {
+  to {
+    transform: translateX(-25%);
+  }
+}
+@keyframes develop {
+  from {
+    opacity: 0.01;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Responsive rules from the design source
+------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .below {
+    max-width: calc(var(--l) + 37 * var(--u));
+  }
+  .below p {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .fill {
+    display: none;
+  }
+  .visit,
+  .vform {
+    flex-basis: 100% !important;
+  }
+  .phonebar {
+    display: flex;
+  }
+}
+
+@media (max-width: 640px) {
+  #sizes {
+    scroll-margin-top: 44px;
+  }
+  .bar0 {
+    padding: 10px 12px 0;
+    margin-bottom: -10px;
+  }
+  .hero {
+    padding-top: 82px;
+  }
+  .coin {
+    left: -8vw;
+    width: 104vw;
+    height: 104vw;
+  }
+  .key {
+    top: 55vw;
+    width: 92%;
+    height: 29vw;
+    padding-left: 24px;
+  }
+  .head {
+    font-size: 9vw;
+  }
+  .below {
+    padding: calc(104vw + 26px) 20px 116px;
+    max-width: none;
+  }
+  .below p {
+    margin-bottom: 22px;
+  }
+
+  /* The buying key sticks below the menu bar while the steps scroll past. */
+  .keyart {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    box-sizing: border-box;
+    padding: 86px 0 16px;
+    margin: -56px 0 8px !important;
+    background: var(--color-navy);
+  }
+
+  /* Booking: the form comes before the contact details. */
+  .visit {
+    display: contents;
+  }
+  .vh {
+    order: 0;
+    margin: 0;
+    flex-basis: 100%;
+  }
+  .vform {
+    order: 1;
+  }
+  .vinfo {
+    order: 2;
+    flex: 1 0 100%;
+  }
+}
+
+/* Without JavaScript every answer stays open, so the page is complete.
+   In the base layer, because Tailwind's preflight hides [hidden] with !important there. */
+@layer base {
+  @media (scripting: none) {
+    .faqa[hidden] {
+      display: block !important;
+    }
+  }
+}
+@media (scripting: none) {
+  .menubtn {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
