@@ -334,6 +334,25 @@ Kairos must also approve or provide the following:
   - The headlines are written as Kairos supplied them. The dates are those the articles
     show.
 
+- **Sections slide into place as they come up the screen.** The design has no scroll
+  effects. On both pages, headings slide in from the left, the text beside them and the
+  FAQ items from the right, and cards, stat boxes, the "Four steps" tiles and the press
+  cards rise one after another. The round About photo and the PrimeCity photo tiles zoom
+  in, and the "Four steps" key slides in from the right like a key going into a lock.
+  Scrolling back up reverses them. The hero and the footer do not move, so the first
+  photo still paints as fast as before.
+  - They are CSS scroll-driven animations (`animation-timeline: view()`, "Scroll
+    reveals" in `web/app/globals.css`), with no JavaScript, and use only opacity,
+    translate and scale, which the browser runs off the main thread. Each one is done
+    280px after its element's top enters the screen, 60px later per step in a row
+    (`stagger` in `web/lib/reveal.ts`). Every element was checked to be fully in place
+    at 390 and 1440px, including at the bottom of each page.
+  - Browsers without scroll-driven animations (Firefox, and Safari before version 26)
+    show everything in place, as do visitors who ask for reduced motion. Only Chrome
+    was tested.
+  - The plot size panel clips its corners with `overflow: clip` instead of
+    `overflow: hidden`, which would have stopped the slide-ins inside it.
+
 **Necessary or added**
 - **Pages Next.js keeps hidden.** With Cache Components, Next.js keeps up to three
   recently visited pages in the document, hidden, so back and forward are instant. Two
@@ -488,5 +507,14 @@ the banner's animation or the logo images. The banner's logos now load with the 
 low priority (11 KB at 390px, 8 KB at 1440px), because lazy loading never starts for a logo
 clipped at the banner's edge; with them, the hero photo still paints at 0.6 s at 390px
 and 0.3 s at 1440px in Chrome without throttling.
+
+With the slide-ins (24 December 2026, load average 66 to 83, the busiest yet), two runs
+scored 71 and 67 for performance and 100 for accessibility, best practices and SEO. LCP
+was 2.3 s and 2.6 s; Total Blocking Time 1,580 ms and 1,810 ms; CLS 0. Warm, in Chrome
+without throttling, the hero photo painted at 0.44 to 0.57 s at 390px and 0.32 to 0.54 s
+at 1440px. Lighthouse lists six animations that the browser cannot run off the main
+thread. All six are the design's "Four steps" effects (the key's teeth growing and the
+step cards changing colour) and were listed before the slide-ins were added; none is a
+slide-in.
 
 Measure the deployed site with PageSpeed Insights before launch.

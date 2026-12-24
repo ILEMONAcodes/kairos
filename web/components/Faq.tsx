@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { stagger } from "@/lib/reveal";
 
 const FAQS: [string, string][] = [
   [
@@ -27,7 +28,7 @@ export function Faq() {
         const isOpen = open === i;
         const answerId = `${base}-a${i}`;
         return (
-          <div key={q} className="rounded-[28px] bg-pale">
+          <div key={q} style={stagger(i)} className="rv-right rounded-[28px] bg-pale">
             <h3 className="m-0">
               <button
                 type="button"

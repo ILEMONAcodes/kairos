@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useScrollFrame } from "@/lib/scroll";
+import { stagger } from "@/lib/reveal";
 import { Icon, type IconName } from "./Icon";
 
 const STEPS: { title: string; text: string; icon: IconName }[] = [
@@ -53,11 +54,11 @@ export function HowToBuy() {
   return (
     <section id="buying" className="overflow-clip bg-navy pt-[72px] pb-20 text-white max-sm:py-14">
       <div className="mx-auto max-w-page px-6 max-sm:px-5">
-        <h2 className="display relative m-0 mb-[52px] text-[clamp(36px,4.4vw,62px)] leading-[1.05] text-white max-sm:z-[3] max-sm:mb-0">
+        <h2 className="rv-left display relative m-0 mb-[52px] text-[clamp(36px,4.4vw,62px)] leading-[1.05] text-white max-sm:z-[3] max-sm:mb-0">
           Four steps cut your key
         </h2>
         <svg
-          className="keyart mb-9 block h-auto w-full"
+          className="keyart rv-key mb-9 block h-auto w-full"
           role="img"
           aria-label={`A key with ${step + 1} of 4 teeth cut`}
           viewBox="0 0 1232 250"
@@ -99,9 +100,10 @@ export function HowToBuy() {
                 key={t.title}
                 type="button"
                 data-step={i}
+                style={stagger(i)}
                 aria-pressed={on}
                 onClick={() => setStep(i)}
-                className={`flex flex-col justify-start gap-3 rounded-[30px] border-[1.5px] border-solid p-6 text-left transition-[background-color,color] duration-[350ms] ${
+                className={`rv flex flex-col justify-start gap-3 rounded-[30px] border-[1.5px] border-solid p-6 text-left transition-[background-color,color] duration-[350ms] ${
                   on ? "border-gold bg-gold text-navy" : "border-navy-line bg-transparent text-white"
                 }`}
               >

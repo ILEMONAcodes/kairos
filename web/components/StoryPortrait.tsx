@@ -92,7 +92,7 @@ export function StoryPortrait({ photos = STORY_PHOTOS }: { photos?: readonly Pho
   });
 
   return (
-    <div ref={boxRef} className="relative aspect-square max-w-[560px] min-w-0 flex-[1_1_320px]">
+    <div ref={boxRef} className="rv-zoom relative aspect-square max-w-[560px] min-w-0 flex-[1_1_320px]">
       <div className="absolute inset-[4.5%] overflow-hidden rounded-full">
         {photos.map((photo, i) => (
           <Image

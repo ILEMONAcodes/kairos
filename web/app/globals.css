@@ -284,6 +284,83 @@
 }
 /* Starts at 1%, not 0, which looks the same: browsers skip fully transparent paints when
    timing the largest paint (LCP), so at 0 the hero photo would be timed at a later repaint. */
+/* ------------------------------------------------------------------
+   Scroll reveals: sections slide and fade into place as they come up the
+   screen, driven by the scroll position itself (no JavaScript), and slide
+   back out when scrolling up. Browsers without scroll-driven animations, and
+   visitors who ask for reduced motion, see everything in place. Each one is
+   done 280px after its top enters the screen (plus 60px per step of --i, so
+   cards in a row arrive one after another); nothing in the last 280px of a
+   page uses one, so all of them finish.
+------------------------------------------------------------------- */
+:root {
+  --rv-x: 72px;
+  --rv-y: 56px;
+}
+@media (max-width: 640px) {
+  :root {
+    --rv-x: 36px;
+    --rv-y: 40px;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rv,
+    .rv-left,
+    .rv-right,
+    .rv-zoom,
+    .rv-key {
+      animation: rv-up var(--ease-kairos) both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 40px) entry calc(280px + var(--i, 0) * 60px);
+    }
+    .rv-left {
+      animation-name: rv-left;
+    }
+    .rv-right {
+      animation-name: rv-right;
+    }
+    .rv-zoom {
+      animation-name: rv-zoom;
+    }
+    .rv-key {
+      animation-name: rv-key;
+    }
+  }
+}
+/* Individual translate and scale, so an element's own transform is left alone. */
+@keyframes rv-up {
+  from {
+    opacity: 0;
+    translate: 0 var(--rv-y);
+  }
+}
+@keyframes rv-left {
+  from {
+    opacity: 0;
+    translate: calc(-1 * var(--rv-x)) 0;
+  }
+}
+@keyframes rv-right {
+  from {
+    opacity: 0;
+    translate: var(--rv-x) 0;
+  }
+}
+@keyframes rv-zoom {
+  from {
+    opacity: 0;
+    scale: 0.86;
+  }
+}
+/* The key in "Four steps cut your key" slides in like a key going into a lock. */
+@keyframes rv-key {
+  from {
+    opacity: 0;
+    translate: 24% 0;
+  }
+}
+
 @keyframes marquee {
   to {
     transform: translateX(-25%);

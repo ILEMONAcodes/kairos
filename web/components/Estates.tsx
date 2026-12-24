@@ -4,6 +4,7 @@ import { estateHref, estatePage } from "@/lib/estate-pages";
 import { formatPrice, formatSize, sellingHeading, type Estate } from "@/lib/estate-types";
 import { SEED_ESTATES } from "@/lib/seed-estates";
 import { EstateCardPhotos } from "./EstateCardPhotos";
+import { stagger } from "@/lib/reveal";
 import { Icon } from "./Icon";
 
 /*
@@ -23,12 +24,12 @@ function photoFor(estate: Estate): { src: string; alt: string } | null {
 }
 
 /** An estate with a page of its own opens it, with its photos swiping; the others go to the booking form. */
-function EstateCard({ estate }: { estate: Estate }) {
+function EstateCard({ estate, index }: { estate: Estate; index: number }) {
   const page = estatePage(estate.slug);
   const photo = photoFor(estate);
   const size = formatSize(estate);
   const className =
-    "estate @container relative box-border flex min-h-[clamp(460px,42vw,600px)] min-w-0 flex-[1_1_340px] touch-pan-y items-end overflow-hidden rounded-photo bg-pale p-3.5 text-navy no-underline max-sm:min-h-[480px] max-sm:rounded-[30px] max-sm:p-2.5";
+    "estate rv @container relative box-border flex min-h-[clamp(460px,42vw,600px)] min-w-0 flex-[1_1_340px] touch-pan-y items-end overflow-hidden rounded-photo bg-pale p-3.5 text-navy no-underline max-sm:min-h-[480px] max-sm:rounded-[30px] max-sm:p-2.5";
   const body = (
     <>
       {page ? (
@@ -77,19 +78,21 @@ function EstateCard({ estate }: { estate: Estate }) {
     </>
   );
   return page ? (
-    <Link href={estateHref(estate.slug)} prefetch className={className}>
+    <Link href={estateHref(estate.slug)} prefetch className={className} style={stagger(index)}>
       {body}
     </Link>
   ) : (
-    <a href="#inspection" className={className}>
+    <a href="#inspection" className={className} style={stagger(index)}>
       {body}
     </a>
   );
 }
 
-function SoldOutPill({ estate }: { estate: Estate }) {
+function SoldOutPill({ estate, index }: { estate: Estate; index: number }) {
   return (
-    <div className="flex flex-[1_1_280px] items-center gap-4 rounded-full bg-pale py-[18px] pr-6 pl-[18px] text-navy">
+    <div
+      style={stagger(index)}
+      className="rv flex flex-[1_1_280px] items-center gap-4 rounded-full bg-pale py-[18px] pr-6 pl-[18px] text-navy">
       <span className="flex size-[52px] flex-none items-center justify-center rounded-full bg-gold-pale text-gold-deep">
         <Icon name="key" size={24} />
       </span>
@@ -111,23 +114,23 @@ export function Estates({ estates }: { estates: Estate[] }) {
       className="mx-auto max-w-page px-6 pt-20 pb-[104px] max-sm:px-5 max-sm:py-14"
     >
       <div className="mb-11 flex flex-wrap items-end justify-between gap-x-16 gap-y-5">
-        <h2 className="display m-0 flex-[1_1_480px] text-[clamp(36px,4.4vw,62px)] leading-[1.05] text-navy">
+        <h2 className="rv-left display m-0 flex-[1_1_480px] text-[clamp(36px,4.4vw,62px)] leading-[1.05] text-navy">
           {sellingHeading(selling.length)}
         </h2>
-        <p className="m-0 flex-[0_1_420px]">
+        <p className="rv-right m-0 flex-[0_1_420px]">
           Walk the land before you decide. Our team will take you to either site and answer your
           questions there.
         </p>
       </div>
       <div className="flex flex-wrap gap-6">
-        {selling.map((e) => (
-          <EstateCard key={e.slug} estate={e} />
+        {selling.map((e, i) => (
+          <EstateCard key={e.slug} estate={e} index={i} />
         ))}
       </div>
       {soldOut.length > 0 && (
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-4">
-          {soldOut.map((e) => (
-            <SoldOutPill key={e.slug} estate={e} />
+          {soldOut.map((e, i) => (
+            <SoldOutPill key={e.slug} estate={e} index={i} />
           ))}
         </div>
       )}

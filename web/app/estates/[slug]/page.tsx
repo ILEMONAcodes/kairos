@@ -15,6 +15,7 @@ import { StoryPortrait } from "@/components/StoryPortrait";
 import { ESTATE_PAGES, estateHref, estatePage } from "@/lib/estate-pages";
 import { formatPrice, formatSize } from "@/lib/estate-types";
 import { getEstates } from "@/lib/estates";
+import { stagger } from "@/lib/reveal";
 import { siteConfig } from "@/lib/site-config";
 
 const NAVY = "#022276";
@@ -111,6 +112,21 @@ async function EstateBody({ params }: { params: PageProps<"/estates/[slug]">["pa
   // This estate first, so the booking form starts on it.
   const bookable = [estate, ...estates.filter((e) => e.slug !== estate.slug)];
 
+  // Each mosaic tile's place in its row of four columns (wide tiles take two), so the
+  // tiles of a row zoom in one after another.
+  const rowPlace: number[] = [];
+  let column = 0;
+  let place = 0;
+  for (const photo of page.progressPhotos) {
+    const span = photo.wide ? 2 : 1;
+    if (column + span > 4) {
+      column = 0;
+      place = 0;
+    }
+    rowPlace.push(place++);
+    column += span;
+  }
+
   const facts: { icon: IconName; text: string }[] = [];
   if (estate.location) facts.push({ icon: "pin", text: estate.location });
   if (size) facts.push({ icon: "plot", text: size });
@@ -199,14 +215,15 @@ async function EstateBody({ params }: { params: PageProps<"/estates/[slug]">["pa
         >
           <StoryPortrait photos={[page.portrait]} />
           <div className="min-w-0 flex-[1_1_340px]">
-            <h2 className="display m-0 mb-8 text-[clamp(36px,4.4vw,62px)] leading-[1.05] text-navy max-sm:mb-6">
+            <h2 className="rv-right display m-0 mb-8 text-[clamp(36px,4.4vw,62px)] leading-[1.05] text-navy max-sm:mb-6">
               {page.headline}
             </h2>
             <ul className="m-0 mb-10 grid list-none gap-3.5 p-0 max-sm:mb-8 max-sm:gap-2.5">
-              {page.points.map((p) => (
+              {page.points.map((p, i) => (
                 <li
                   key={p.text}
-                  className="flex items-center gap-4 rounded-card bg-pale py-3.5 pr-5 pl-3.5 text-[20px] leading-[1.3] font-semibold text-navy max-sm:rounded-[22px] max-sm:text-[18px]"
+                  style={stagger(i + 1)}
+                  className="rv-right flex items-center gap-4 rounded-card bg-pale py-3.5 pr-5 pl-3.5 text-[20px] leading-[1.3] font-semibold text-navy max-sm:rounded-[22px] max-sm:text-[18px]"
                 >
                   <span className="flex size-[50px] flex-none items-center justify-center rounded-full bg-gold-pale text-gold-deep">
                     <Icon name={p.icon} size={22} />
@@ -216,7 +233,7 @@ async function EstateBody({ params }: { params: PageProps<"/estates/[slug]">["pa
               ))}
             </ul>
             {selling && (
-              <a href="#inspection" className="btn bg-navy text-white">
+              <a href="#inspection" className="btn rv bg-navy text-white">
                 Book an inspection
                 <ArrowDot className="bg-gold text-navy" />
               </a>
@@ -228,14 +245,15 @@ async function EstateBody({ params }: { params: PageProps<"/estates/[slug]">["pa
           id="progress"
           className="mx-auto max-w-page px-6 pt-12 pb-[104px] max-sm:px-5 max-sm:pt-8 max-sm:pb-14"
         >
-          <h2 className="display m-0 mb-10 max-w-[900px] text-[clamp(36px,4.4vw,62px)] leading-[1.05] text-navy max-sm:mb-7">
+          <h2 className="rv-left display m-0 mb-10 max-w-[900px] text-[clamp(36px,4.4vw,62px)] leading-[1.05] text-navy max-sm:mb-7">
             {page.progressTitle}
           </h2>
           <div className="grid auto-rows-[clamp(260px,26vw,380px)] grid-cols-4 gap-6 max-md:auto-rows-auto max-md:grid-cols-2 max-sm:gap-3">
-            {page.progressPhotos.map((photo) => (
+            {page.progressPhotos.map((photo, i) => (
               <div
                 key={photo.alt}
-                className={`relative overflow-hidden rounded-photo max-sm:rounded-[24px] ${
+                style={stagger(rowPlace[i])}
+                className={`rv-zoom relative overflow-hidden rounded-photo max-sm:rounded-[24px] ${
                   photo.wide ? "col-span-2 max-md:aspect-[3/2]" : "max-md:aspect-square"
                 }`}
               >

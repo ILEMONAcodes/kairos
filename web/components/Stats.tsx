@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "@/lib/scroll";
+import { stagger } from "@/lib/reveal";
 import { Icon, type IconName } from "./Icon";
 
 export type Stat = { value: number; suffix?: string; label: string; icon: IconName };
@@ -46,12 +47,13 @@ export function Stats({ stats }: { stats: Stat[] }) {
 
   return (
     <div ref={ref} className="grid grid-cols-3 gap-3.5 max-sm:gap-2">
-      {stats.map((s) => {
+      {stats.map((s, i) => {
         const shown = Math.round(s.value * progress);
         return (
           <div
             key={s.label}
-            className="grid content-start gap-2.5 rounded-card bg-pale p-[22px] text-navy max-sm:rounded-[22px] max-sm:px-3 max-sm:py-4 max-sm:text-[15px]"
+            style={stagger(i)}
+            className="rv grid content-start gap-2.5 rounded-card bg-pale p-[22px] text-navy max-sm:rounded-[22px] max-sm:px-3 max-sm:py-4 max-sm:text-[15px]"
           >
             <span className="flex size-[46px] flex-none items-center justify-center rounded-full bg-gold-pale text-gold-deep">
               <Icon name={s.icon} size={21} />

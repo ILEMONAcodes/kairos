@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { PRESS, type PressArticle } from "@/lib/press";
+import { stagger } from "@/lib/reveal";
 
 const MONTHS = [
   "January",
@@ -84,7 +85,7 @@ function LogoRun({ copy = false }: { copy?: boolean }) {
  */
 function LogoBanner() {
   return (
-    <div className="press-band relative overflow-hidden py-6 [--logo-scale:1] max-sm:py-4 max-sm:[--logo-scale:0.72]">
+    <div className="press-band rv relative overflow-hidden py-6 [--logo-scale:1] max-sm:py-4 max-sm:[--logo-scale:0.72]">
       <input id="press-logos-pause" type="checkbox" className="marquee-pause peer sr-only motion-reduce:hidden" />
       <label
         htmlFor="press-logos-pause"
@@ -102,15 +103,24 @@ function LogoBanner() {
   );
 }
 
-function PressCard({ article, featured = false }: { article: PressArticle; featured?: boolean }) {
+function PressCard({
+  article,
+  index,
+  featured = false,
+}: {
+  article: PressArticle;
+  index: number;
+  featured?: boolean;
+}) {
   return (
     <a
       href={article.url}
       rel="noopener"
+      style={stagger(index)}
       className={`press group flex min-w-0 flex-col gap-4 rounded-[28px] pt-6 pr-6 pb-7 pl-7 no-underline max-sm:pl-6 ${
         featured
-          ? "bg-gold text-navy row-span-2 hover:text-navy max-lg:col-span-2 max-lg:row-span-1 max-sm:col-span-1"
-          : "bg-navy text-white"
+          ? "rv-left bg-gold text-navy row-span-2 hover:text-navy max-lg:col-span-2 max-lg:row-span-1 max-sm:col-span-1"
+          : "rv bg-navy text-white"
       }`}
     >
       <span className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[15px] font-semibold">
@@ -140,15 +150,15 @@ export function Press() {
   return (
     <section id="press" className="pt-12 pb-[72px] max-sm:pt-10 max-sm:pb-14">
       <div className="mx-auto max-w-page px-6 max-sm:px-5">
-        <h2 className="display m-0 mb-4 text-[clamp(36px,4.4vw,50px)] leading-[1.05] text-navy">
+        <h2 className="rv-left display m-0 mb-4 text-[clamp(36px,4.4vw,50px)] leading-[1.05] text-navy">
           In the press
         </h2>
       </div>
       <LogoBanner />
       <div className="mx-auto mt-6 grid max-w-page grid-cols-3 gap-6 px-6 max-lg:grid-cols-2 max-sm:mt-6 max-sm:grid-cols-1 max-sm:gap-3 max-sm:px-5">
-        <PressCard article={lead} featured />
-        {rest.map((a) => (
-          <PressCard key={a.outlet} article={a} />
+        <PressCard article={lead} index={0} featured />
+        {rest.map((a, i) => (
+          <PressCard key={a.outlet} article={a} index={(i % 2) + 1} />
         ))}
       </div>
     </section>
