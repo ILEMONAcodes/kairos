@@ -199,6 +199,8 @@
     display: block;
     width: 100%;
     height: clamp(84px, 11vw, 190px);
+    /* Overlap both neighbours, so no gap between screen pixels lets the white page show through. */
+    margin-top: -2px;
     margin-bottom: -3px;
   }
   .herosweep {

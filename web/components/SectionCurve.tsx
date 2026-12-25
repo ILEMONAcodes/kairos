@@ -20,6 +20,10 @@ type Props = {
  * One section curve: a hairline, a tapering ribbon and the next section's
  * colour, with paths copied exactly from the design. As the curve enters the
  * window the ribbon rises 16 units and the hairline 34.
+ *
+ * The colour above the curve is a shape that stops short of the bottom edge, not
+ * the SVG's background: where an edge falls between screen pixels, a background
+ * there would show as a thin line across the next section.
  */
 export function SectionCurve({ fill, above, ribbon, mirror = false, overlay = false }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
@@ -47,8 +51,10 @@ export function SectionCurve({ fill, above, ribbon, mirror = false, overlay = fa
       aria-hidden="true"
       viewBox="0 -26 1440 156"
       preserveAspectRatio="none"
-      style={{ background: above, transform: mirror ? "scaleX(-1)" : undefined }}
+      style={{ transform: mirror ? "scaleX(-1)" : undefined }}
     >
+      {/* The next section's colour covers all below y 100, so this ends hidden (y 112), short of the edge (y 130). */}
+      {above !== "transparent" && <rect x="0" y="-26" width="1440" height="138" fill={above} />}
       <path
         ref={hairRef}
         d="M0 74C400 -36 900 -34 1440 60"
