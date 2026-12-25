@@ -246,6 +246,8 @@ Kairos must also approve or provide the following:
     right-hand vest sits above the panel.
   - The peace-sign photo is left out on phones. There the panel would cover either the
     man's face or the name on his chest: no crop shows both. Phones do not download it.
+    A crop with his eyes above the panel and the name below it was tried; the owner
+    asked to keep the photo off phones, as the panel covers his smile.
   - The clip has a KAIROS mark in its top-right corner, which the round coin cuts off.
     The loader and the mark are too far apart to fit in the coin together, so the clip
     is shown whole and the mark is not visible.
@@ -334,24 +336,27 @@ Kairos must also approve or provide the following:
   - The headlines are written as Kairos supplied them. The dates are those the articles
     show.
 
-- **Sections slide into place as they come up the screen.** The design has no scroll
-  effects. On both pages, headings slide in from the left, the text beside them and the
+- **Sections glide into place as they come up the screen.** The design has no scroll
+  effects. On both pages, headings glide in from the left, the text beside them and the
   FAQ items from the right, and cards, stat boxes, the "Four steps" tiles and the press
   cards rise one after another. The round About photo and the PrimeCity photo tiles zoom
   in, and the "Four steps" key slides in from the right like a key going into a lock.
-  Scrolling back up reverses them. The hero and the footer do not move, so the first
-  photo still paints as fast as before.
-  - They are CSS scroll-driven animations (`animation-timeline: view()`, "Scroll
-    reveals" in `web/app/globals.css`), with no JavaScript, and use only opacity,
-    translate and scale, which the browser runs off the main thread. Each one is done
-    280px after its element's top enters the screen, 60px later per step in a row
-    (`stagger` in `web/lib/reveal.ts`). Every element was checked to be fully in place
-    at 390 and 1440px, including at the bottom of each page.
-  - Browsers without scroll-driven animations (Firefox, and Safari before version 26)
-    show everything in place, as do visitors who ask for reduced motion. Only Chrome
-    was tested.
-  - The plot size panel clips its corners with `overflow: clip` instead of
-    `overflow: hidden`, which would have stopped the slide-ins inside it.
+  Each plays once, slowly: 1.5s to fade in and 1.8s to move, on a long gentle ease,
+  however fast the visitor scrolls, starting once its top is 12% of the way up the
+  screen, with 160ms between the cards of a row. The hero and the footer do not move, so
+  the first photo still paints as fast as before.
+  - `web/components/RevealOnScroll.tsx` watches the elements (IntersectionObserver) and
+    plays each glide as a Web Animation, which changes no markup, so it cannot disagree
+    with React while the page hydrates. The hidden start is "Scroll reveals" in
+    `web/app/globals.css`; the row order is `stagger` in `web/lib/reveal.ts`. Only
+    opacity, translate and scale move.
+  - A tiny inline script in `<head>` (`REVEAL_BOOT` in `web/lib/reveal.ts`) marks the
+    page before its first paint, so the elements start hidden without a flash. It does
+    not mark it with reduced motion, and without JavaScript it never runs, so then
+    everything is simply in place. If the page's scripts have not started within 6
+    seconds, it removes the mark so nothing stays hidden. All four cases were tested,
+    and every element was checked to end fully in place at 390 and 1440px on both
+    pages, after client navigation, and after going back.
 
 **Necessary or added**
 - **Pages Next.js keeps hidden.** With Cache Components, Next.js keeps up to three
@@ -516,5 +521,9 @@ at 1440px. Lighthouse lists six animations that the browser cannot run off the m
 thread. All six are the design's "Four steps" effects (the key's teeth growing and the
 step cards changing colour) and were listed before the slide-ins were added; none is a
 slide-in.
+
+When the slide-ins became slower timed glides (25 December 2026), Lighthouse was not run,
+because the computer had about 230 MB of disk left. In Chrome without throttling the hero
+photo painted at 0.5 to 1.2 s at 390px and 0.34 to 0.51 s at 1440px, as before.
 
 Measure the deployed site with PageSpeed Insights before launch.

@@ -285,80 +285,41 @@
 /* Starts at 1%, not 0, which looks the same: browsers skip fully transparent paints when
    timing the largest paint (LCP), so at 0 the hero photo would be timed at a later repaint. */
 /* ------------------------------------------------------------------
-   Scroll reveals: sections slide and fade into place as they come up the
-   screen, driven by the scroll position itself (no JavaScript), and slide
-   back out when scrolling up. Browsers without scroll-driven animations, and
-   visitors who ask for reduced motion, see everything in place. Each one is
-   done 280px after its top enters the screen (plus 60px per step of --i, so
-   cards in a row arrive one after another); nothing in the last 280px of a
-   page uses one, so all of them finish.
+   Scroll reveals: each starts hidden here and RevealOnScroll glides it into
+   place, once, slowly (1.8s) whatever the scrolling speed, as it comes up the
+   screen. The page is marked data-reveal before its first paint only when that
+   will happen (lib/reveal.ts), so without JavaScript, or with reduced motion,
+   everything is simply in place. Individual translate and scale, so an
+   element's own transform is left alone.
 ------------------------------------------------------------------- */
 :root {
-  --rv-x: 72px;
-  --rv-y: 56px;
+  --rv-x: 110px;
+  --rv-y: 84px;
 }
 @media (max-width: 640px) {
   :root {
-    --rv-x: 36px;
-    --rv-y: 40px;
+    --rv-x: 48px;
+    --rv-y: 60px;
   }
 }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .rv,
-    .rv-left,
-    .rv-right,
-    .rv-zoom,
-    .rv-key {
-      animation: rv-up var(--ease-kairos) both;
-      animation-timeline: view();
-      animation-range: entry calc(var(--i, 0) * 40px) entry calc(280px + var(--i, 0) * 60px);
-    }
-    .rv-left {
-      animation-name: rv-left;
-    }
-    .rv-right {
-      animation-name: rv-right;
-    }
-    .rv-zoom {
-      animation-name: rv-zoom;
-    }
-    .rv-key {
-      animation-name: rv-key;
-    }
-  }
+[data-reveal] :is(.rv, .rv-left, .rv-right, .rv-zoom, .rv-key) {
+  opacity: 0;
 }
-/* Individual translate and scale, so an element's own transform is left alone. */
-@keyframes rv-up {
-  from {
-    opacity: 0;
-    translate: 0 var(--rv-y);
-  }
+[data-reveal] .rv {
+  translate: 0 var(--rv-y);
 }
-@keyframes rv-left {
-  from {
-    opacity: 0;
-    translate: calc(-1 * var(--rv-x)) 0;
-  }
+[data-reveal] .rv-left {
+  translate: calc(-1 * var(--rv-x)) 0;
 }
-@keyframes rv-right {
-  from {
-    opacity: 0;
-    translate: var(--rv-x) 0;
-  }
+[data-reveal] .rv-right {
+  translate: var(--rv-x) 0;
 }
-@keyframes rv-zoom {
-  from {
-    opacity: 0;
-    scale: 0.86;
-  }
+[data-reveal] .rv-zoom {
+  scale: 0.82;
 }
 /* The key in "Four steps cut your key" slides in like a key going into a lock. */
-@keyframes rv-key {
-  from {
-    opacity: 0;
-    translate: 24% 0;
-  }
+[data-reveal] .rv-key {
+  translate: 32% 0;
 }
 
 @keyframes marquee {

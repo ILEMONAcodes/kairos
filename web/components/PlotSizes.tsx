@@ -27,9 +27,7 @@ export function PlotSizes() {
 
   return (
     <section id="sizes" className="on-gold px-6 max-sm:px-2.5">
-      {/* overflow-clip, not overflow-hidden: a hidden overflow would make the panel the
-          scroll container the slide-ins inside it measure against, and they would never move. */}
-      <div className="mx-auto flex max-w-panel flex-wrap overflow-clip rounded-panel bg-gold text-navy">
+      <div className="mx-auto flex max-w-panel flex-wrap overflow-hidden rounded-panel bg-gold text-navy">
         <div className="sz1 box-border min-w-0 flex-[1_1_340px] self-center py-16 pr-10 pl-14 max-lg:px-7 max-lg:py-12 max-sm:px-6 max-sm:pt-9 max-sm:pb-6">
           <h2 className="rv-left display m-0 mb-4 text-[clamp(36px,4.4vw,62px)] leading-[1.05] text-navy">
             How big is your plot, really?

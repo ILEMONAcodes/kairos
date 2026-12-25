@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Familjen_Grotesk, Hanken_Grotesk } from "next/font/google";
 import { IconSprite } from "@/components/Icon";
+import { RevealOnScroll } from "@/components/RevealOnScroll";
+import { REVEAL_BOOT } from "@/lib/reveal";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
@@ -49,12 +51,18 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-NG" className={`${familjen.variable} ${hanken.variable}`}>
+    // suppressHydrationWarning: the inline script below adds data-reveal before React loads.
+    <html lang="en-NG" className={`${familjen.variable} ${hanken.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Before the first paint, so the reveals start hidden without a flash. */}
+        <script dangerouslySetInnerHTML={{ __html: REVEAL_BOOT }} />
+      </head>
       <body>
         {/* Once for every page: Next keeps recently visited pages in the document,
             hidden, and a copy inside a hidden page would hide its gradients. */}
         <IconSprite />
         {children}
+        <RevealOnScroll />
       </body>
     </html>
   );
